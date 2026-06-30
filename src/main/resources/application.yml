@@ -1,0 +1,18 @@
+spring:
+  application:
+    name: aut-test-data-portal
+  profiles:
+    active: local
+  thymeleaf:
+    cache: false
+
+app:
+  jwt:
+    secret: ${JWT_SECRET:ThisIsASampleDevSecretKeyForSDETFrameworkDoNotUseInProd123456}
+    expiration-ms: 3600000
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info

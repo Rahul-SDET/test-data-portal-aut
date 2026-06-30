@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8"/>
+    <title>Test Data Portal — Record Form</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}"/>
+</head>
+<body>
+<div class="container">
+    <h1 th:text="${record.id} != null ? 'Edit Record' : 'New Record'"></h1>
+
+    <form data-testid="record-form"
+          th:action="${record.id} != null ? @{/ui/records/{id}(id=${record.id})} : @{/ui/records}"
+          th:object="${record}"
+          method="post">
+
+        <label for="recordName">Record Name</label>
+        <input type="text" id="recordName" th:field="*{recordName}" data-testid="input-record-name" required/>
+
+        <label for="status">Status</label>
+        <select id="status" th:field="*{status}" data-testid="input-status">
+            <option value="PENDING">PENDING</option>
+            <option value="VALIDATED">VALIDATED</option>
+            <option value="REJECTED">REJECTED</option>
+            <option value="ARCHIVED">ARCHIVED</option>
+        </select>
+
+        <label for="owner">Owner</label>
+        <input type="text" id="owner" th:field="*{owner}" data-testid="input-owner" required/>
+
+        <label for="description">Description</label>
+        <textarea id="description" th:field="*{description}" data-testid="input-description"></textarea>
+
+        <button type="submit" data-testid="submit-record">Save</button>
+        <a th:href="@{/ui/records}" data-testid="cancel-link">Cancel</a>
+    </form>
+</div>
+</body>
+</html>

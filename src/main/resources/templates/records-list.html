@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8"/>
+    <title>Test Data Portal — Records</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}"/>
+</head>
+<body>
+<div class="container">
+    <h1>Test Data Records</h1>
+
+    <div class="toolbar">
+        <a th:href="@{/ui/records/new}" data-testid="new-record-link" class="btn-primary">+ New Record</a>
+
+        <form th:action="@{/ui/records}" method="get" class="filter-form">
+            <select name="status" data-testid="status-filter" onchange="this.form.submit()">
+                <option value="">All statuses</option>
+                <option value="PENDING" th:selected="${statusFilter == 'PENDING'}">PENDING</option>
+                <option value="VALIDATED" th:selected="${statusFilter == 'VALIDATED'}">VALIDATED</option>
+                <option value="REJECTED" th:selected="${statusFilter == 'REJECTED'}">REJECTED</option>
+                <option value="ARCHIVED" th:selected="${statusFilter == 'ARCHIVED'}">ARCHIVED</option>
+            </select>
+        </form>
+    </div>
+
+    <table data-testid="records-table">
+        <thead>
+        <tr>
+            <th>ID</th>
+            <th>Name</th>
+            <th>Status</th>
+            <th>Owner</th>
+            <th>Actions</th>
+        </tr>
+        </thead>
+        <tbody>
+        <tr th:each="r : ${records}" th:attr="data-testid='record-row-' + ${r.id}">
+            <td th:text="${r.id}"></td>
+            <td th:text="${r.recordName}" th:attr="data-testid='record-name-' + ${r.id}"></td>
+            <td th:text="${r.status}" th:attr="data-testid='record-status-' + ${r.id}"></td>
+            <td th:text="${r.owner}"></td>
+            <td>
+                <a th:href="@{/ui/records/{id}/edit(id=${r.id})}"
+                   th:attr="data-testid='edit-link-' + ${r.id}">Edit</a>
+                <form th:action="@{/ui/records/{id}/delete(id=${r.id})}" method="post" style="display:inline">
+                    <button type="submit" th:attr="data-testid='delete-btn-' + ${r.id}"
+                            onclick="return confirm('Delete this record?')">Delete</button>
+                </form>
+            </td>
+        </tr>
+        </tbody>
+    </table>
+
+    <p th:if="${#lists.isEmpty(records)}" data-testid="empty-state">No records found.</p>
+</div>
+</body>
+</html>
